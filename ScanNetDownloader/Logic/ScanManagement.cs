@@ -14,6 +14,8 @@ namespace ScanNetDownloader.Logic
     {
         public static async Task<UrlValidityResult> IsValidScanUrl(string url)
         {
+            // TODO : Handle url copied from browser without the https:// or https://www.
+
             switch (url)
             {
                 case string s when s.Contains(Constants.SCANVF_DOMAIN_NAME):

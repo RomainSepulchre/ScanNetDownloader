@@ -31,6 +31,13 @@ namespace ScanNetDownloader.Logic
 
         #region Split Separator Strings
 
+        // TODO: find a better solution to fix parsing issue without rebuilding the app
+        //      -> store constants that may be affected by website change on a Json next to the app settings
+        //      -> Keep an online version of the json that can be updated without having to rebuild app
+        //      -> When the app start check the online version of the json for changes and update the local version if necessary
+        // Note: All the constants that may be subject to change without my consent should go there (ex: html parsing separator, ful url or parts of url, domain name)
+        // ?: What is the safe way to do that ? How/Where should I store my online Json ? How should I access the online json from the app ?
+
         // Scan VF
         public static readonly string[] SCANVF_URL_BLOCK_START_SEPARATOR = new string[] { "<div class=\"viewer-cnt\">" };
         public static readonly string[] SCANVF_URL_BLOCK_END_SEPARATOR = new string[] { "<div id=\"ppp\" style" };
@@ -38,8 +45,8 @@ namespace ScanNetDownloader.Logic
         public static readonly string[] SCANVF_IMG_TAG_END_SEPARATOR = new string[] { "/>" };
 
         // Anime Sama
-        public static readonly string[] ANIMESAMA_BOOK_NAME_START_SEPARATOR = new string[] { "<h3 id=\"titreOeuvre\" class=\"ct-titre\">" };
-        public static readonly string[] ANIMESAMA_BOOK_NAME_END_SEPARATOR = new string[] { "</h3>" };
+        public static readonly string[] ANIMESAMA_BOOK_NAME_START_SEPARATOR = new string[] { "<h1 id=\"titreOeuvre\" class=\"ct-titre\">" };
+        public static readonly string[] ANIMESAMA_BOOK_NAME_END_SEPARATOR = new string[] { "</h1>" };
 
         // Lel scans
         public static readonly string[] LELSCANS_NAV_PAGE_URL_START_SEPARATOR = new string[] { "<div id=\"navigation\">" };
@@ -72,8 +79,8 @@ namespace ScanNetDownloader.Logic
         public const string SCANVF_DOMAIN_NAME = "https://www.scan-vf.net";
         public const string SCANVF_IMG_URL_MARKER = "uploads";
         public const string SCANVF_CHAPTER_IN_URL = "/chapitre-";
-        public const string ANIMESAMA_DOMAIN_NAME = "https://anime-sama.to";
-        public const string ANIMESAMA_IMG_URL_START = "https://anime-sama.to/s2/scans/";
+        public const string ANIMESAMA_DOMAIN_NAME = "https://anime-sama.tv";
+        public const string ANIMESAMA_IMG_URL_START = "https://anime-sama.tv/s2/scans/";
         public const string ANIMESAMA_IMG_URL_MARKER = "scans";
         public const string ANIMESAMA_ENGLISH_SCAN_URL_MARKER = "va";
         public const string ANIMESAMA_ENGLISH_IMG_SUFFIX = " Anglais";
@@ -110,8 +117,8 @@ namespace ScanNetDownloader.Logic
             },
             { ANIMESAMA_DOMAIN_NAME, new List<string>()
                 {
-                    "https://anime-sama.to/catalogue/one-piece/scan_noir-et-blanc/vf/ (for scan in french)",
-                    "https://anime-sama.to/catalogue/one-piece/scan_noir-et-blanc/va/ (for scan in english)"
+                    "https://anime-sama.tv/catalogue/one-piece/scan_noir-et-blanc/vf/ (for scan in french)",
+                    "https://anime-sama.tv/catalogue/one-piece/scan_noir-et-blanc/va/ (for scan in english)"
                 }
             },
             { LELSCANS_DOMAIN_NAME, new List<string>()
@@ -134,18 +141,18 @@ namespace ScanNetDownloader.Logic
         // List of Url that can be used for dev purpose
         private static readonly List<string> DEV_SCANS_TO_DOWNLOAD_URL = new List<string>
         {
-            "https://anime-sama.to/catalogue/20th-century-boys/scan/vf/",
+            "https://anime-sama.tv/catalogue/20th-century-boys/scan/vf/",
             "https://www.scan-vf.net/one_piece/chapitre-1079/1",
             "https://www.scan-vf.net/one_piece/chapitre-1120/5",
             "https://www.scan-vf.net/one_piece/chapitre-140/1",
             "https://www.scan-vf.net/one_piece/chapitre-1087/7",
-            "https://anime-sama.to/catalogue/berserk/scan/vf/",
-            "https://anime-sama.to/catalogue/alice-in-borderland/scan/vf/",
+            "https://anime-sama.tv/catalogue/berserk/scan/vf/",
+            "https://anime-sama.tv/catalogue/alice-in-borderland/scan/vf/",
             "https://www.scan-vf.net/jujutsu-kaisen/chapitre-268/1",
             "https://www.scan-vf.net/dragon-Ball-Super/chapitre-73/4",
-            "https://anime-sama.to/catalogue/fairy-tail/scan/vf/",
+            "https://anime-sama.tv/catalogue/fairy-tail/scan/vf/",
             "https://www.scan-vf.net/my-hero-academia/chapitre-358/2",
-            "https://anime-sama.to/catalogue/the-terminally-ill-young-master-of-the-baek-clan/scan/vf/"
+            "https://anime-sama.tv/catalogue/the-terminally-ill-young-master-of-the-baek-clan/scan/vf/"
         };
         #endregion
     }
